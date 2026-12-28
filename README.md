@@ -1,35 +1,56 @@
-# Description
-An implementation of the classic John Conway's Game of Life. The project is built in C with the SDL2 framework.  
+# conways-game-of-life
 
-John Conway's Game of Life is a cellular automaton created by the British mathematician John Horton Conway in 1970.  
-The Game of Life is known as a zero-player game as the evolution of the game is determined only by the initial configuration of the player, requiring no further input.  
-The Game of Life evolves in discrete time steps known as generations. The 2 dimensional grid is comprised of cells that can be found in one of two possible states: dead or live.  
-Each cell interacts with its eight neighbouring cells, following a ruleset that determines its transition once per every generation.  
+Conway's Game of Life, in C and SDL2.
 
-# Ruleset
-The following rules are applied to every cell in the two dimensional grid:  
-  1. If the cell is live has fewer than two live neighbours, it dies as if by underpopulation.  
-  2. If the cell is live and has two or three live nighbours, it lives on to the next generation.  
-  3. If the cell is live and has more than three live neighbours, it dies as if by overpopulation.  
-  4. If the cell is dead and has exactly three live neighbours, it becomes a live cell, as if by reproduction.
+**Created:** 26 April 2026 or earlier  
+**Last changed:** 26 April 2026
 
-# Specifications
-This project was built with the **Simple DirectMedia Layer** framework (SDL2).
-
-# Dependencies
-**SDL2**     - Simple DirectMedia Layer framework for graphics rendering.  
-**SDL2_ttf** - For TTF font loading and rendering.
-
-# Controls
-**Space Bar:** Start Simulation / Stop Simulation  
-**↑:** Increase update delta time (+5 snap)  
-**↓:** Decrease update delta time (-5 snap)   
-**Middle Mouse Button:** Clears the grid  
-**Click:** Spawn a cell at the mouse cursor
-
-# Installation
-Download the .ZIP file, extract it, and run the 'main' executable.  
-
-# Preview
 <img width="596" height="616" alt="Screenshot 2026-04-26 154042" src="https://github.com/user-attachments/assets/841dd047-bc65-4760-be91-2212cc7791ef" />
- 
+
+## About
+
+The Game of Life was created by the British mathematician John Horton Conway in 1970. It's called a zero-player game, because everything that happens depends only on the cells you start with.
+
+It takes place on a two-dimensional grid of cells that are either alive or dead. The grid changes in steps called generations, and in each one, every cell looks at its eight neighbours:
+
+1. A live cell with fewer than two live neighbours dies, as if by underpopulation.
+2. A live cell with two or three live neighbours lives on.
+3. A live cell with more than three live neighbours dies, as if by overpopulation.
+4. A dead cell with exactly three live neighbours comes alive, as if by reproduction.
+
+## Tools and libraries
+
+- GCC
+- [SDL2](https://www.libsdl.org) for the graphics
+- SDL2_ttf for the text
+
+## Building
+
+On Windows, you can download the repository as a ZIP file, extract it and run `main.exe`.
+
+On Linux, install SDL2 and SDL2_ttf and run:
+
+```
+gcc src/main.c -o main -lSDL2 -lSDL2_ttf
+```
+
+## Usage
+
+Run it from the project folder, because it loads its font from `assets/`:
+
+```
+$ ./main
+```
+
+| Input | Action |
+|---|---|
+| Left click | Turn a cell on or off, while the simulation is stopped |
+| Middle click | Clear the grid |
+| Space | Start or stop the simulation |
+| Up | Slow down, by 5 ms per generation |
+| Down | Speed up, by 5 ms per generation |
+| Q | Quit |
+
+## License
+
+MIT, see [LICENSE](LICENSE).
